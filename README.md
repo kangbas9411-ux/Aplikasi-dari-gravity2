@@ -81,6 +81,19 @@ Untuk menjalankan pengujian otomatis:
 npm run build:tests && npm test
 ```
 
+## Halaman Web Sederhana (Storyboard Viewer & Render Trigger)
+
+Jalankan server lokal tanpa dependensi tambahan:
+
+```bash
+npm run web
+```
+
+Lalu buka `http://127.0.0.1:4173` di browser untuk:
+- Meninjau `output/demo-short/storyboard.json` (atau memuat file JSON lokal lain).
+- Melihat pratinjau bingkai vertikal `9:16` beserta subtitle, prompt visual, dan status lisensi tiap adegan.
+- Memicu `dry_run`, uji 1 adegan pertama (`scene1_dry_run` / `scene1_synthetic_execute`), serta menampilkan/menyalin `render.sh`.
+
 ## Konfigurasi Provider Live (Opsional)
 
 Salin `.env.example` menjadi `.env` dan isi di lingkungan lokal saja (file `.env` sudah masuk `.gitignore`):

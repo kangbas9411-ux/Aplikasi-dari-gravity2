@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kisah Shorts Studio — Storyboard &amp; Render</title>
+    <meta
+      name="description"
+      content="Halaman sederhana untuk meninjau storyboard.json 9:16 dan memicu render pada Kisah Shorts Generator."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">9:16</span>
+          <div>
+            <p class="brand-kicker">Kisah Shorts Generator</p>
+            <h1 id="project-title" class="page-title">Memuat storyboard…</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="btn btn-secondary file-label" for="json-file-input">
+            Muat JSON Lokal
+            <input id="json-file-input" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="refresh-btn" class="btn btn-ghost" type="button">Muat Ulang</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section id="status-banner" class="banner" role="status" aria-live="polite" hidden></section>
+
+      <section class="meta-strip" aria-label="Ringkasan proyek">
+        <div class="meta-item">
+          <span class="meta-label">Rasio Aspek</span>
+          <strong id="meta-ratio" class="meta-value">9:16</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Jumlah Adegan</span>
+          <strong id="meta-scenes" class="meta-value">—</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Total Durasi</span>
+          <strong id="meta-duration" class="meta-value">—</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Preset Gaya</span>
+          <strong id="meta-preset" class="meta-value mono">—</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Sumber</span>
+          <strong id="meta-source" class="meta-value mono">output/demo-short/storyboard.json</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="scenes-column">
+          <div class="section-head">
+            <h2>Daftar Adegan</h2>
+            <p id="scene-hint" class="muted">Pilih satu adegan untuk meninjau narasi, prompt visual, dan status lisensi.</p>
+          </div>
+          <div id="scenes-list" class="scenes-list" role="listbox" aria-label="Daftar adegan storyboard"></div>
+
+          <details id="anchors-details" class="anchors-panel" hidden>
+            <summary>Anchor Konsistensi Karakter &amp; Latar</summary>
+            <div id="anchors-content" class="anchors-content"></div>
+          </details>
+        </div>
+
+        <aside class="inspector-column" aria-label="Pratinjau adegan dan kontrol render">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div>
+                <p id="selected-scene-id" class="mono small-id">—</p>
+                <h2 id="selected-scene-beat">Pratinjau Adegan</h2>
+              </div>
+              <span id="selected-duration" class="duration-chip">—</span>
+            </div>
+
+            <div class="phone-frame" aria-label="Simulasi bingkai vertikal 9:16">
+              <div class="phone-top-meta">
+                <span id="preview-motion" class="frame-tag mono">—</span>
+                <span id="preview-review" class="frame-tag">—</span>
+              </div>
+              <div class="phone-visual">
+                <p id="preview-prompt-snippet" class="preview-prompt">Pilih adegan di sebelah kiri untuk melihat ringkasan shot.</p>
+              </div>
+              <div class="phone-subtitle-zone">
+                <p id="preview-subtitle" class="subtitle-caption">—</p>
+              </div>
+            </div>
+
+            <dl class="detail-list">
+              <div>
+                <dt>Narasi</dt>
+                <dd id="detail-narration">—</dd>
+              </div>
+              <div>
+                <dt>Visual Prompt Lengkap</dt>
+                <dd id="detail-prompt" class="mono prompt-box">—</dd>
+              </div>
+              <div>
+                <dt>Aset &amp; Lisensi</dt>
+                <dd id="detail-asset" class="mono small-text">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <section class="render-panel" aria-labelledby="render-heading">
+            <div class="render-head">
+              <h2 id="render-heading">Picu Render</h2>
+              <span id="server-indicator" class="indicator">Mengecek server…</span>
+            </div>
+
+            <label class="field-label" for="render-action">Mode eksekusi</label>
+            <select id="render-action" class="select-input">
+              <option value="dry_run">Dry-Run Pipeline Lengkap (storyboard + render.sh)</option>
+              <option value="scene1_dry_run">Uji 1 Adegan Pertama — Dry-Run</option>
+              <option value="scene1_synthetic_execute">Uji 1 Adegan Pertama — Render Sintetis (butuh FFmpeg)</option>
+            </select>
+
+            <div class="render-buttons">
+              <button id="trigger-render-btn" class="btn btn-primary" type="button">
+                Picu Render
+              </button>
+              <button id="load-script-btn" class="btn btn-secondary" type="button">
+                Lihat render.sh
+              </button>
+            </div>
+
+            <div id="render-output-wrap" class="output-wrap" hidden>
+              <div class="output-bar">
+                <span id="render-output-label" class="mono small-text">Log</span>
+                <button id="copy-output-btn" class="btn-link" type="button">Salin</button>
+              </div>
+              <pre id="render-output" class="output-pre mono"></pre>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
