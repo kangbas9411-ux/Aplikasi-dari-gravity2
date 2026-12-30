@@ -1,0 +1,31 @@
+{
+  "name": "kisah-shorts-generator",
+  "version": "0.1.0",
+  "description": "Fondasi modular generator YouTube Shorts cerita/narasi vertikal (9:16) bergaya animasi pendek.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "kisah-shorts": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dry-run": "node dist/cli/index.js --mode mock --input config/story-example.json --preset config/presets/kisahasalmula.json --out output/demo-short",
+    "test-render:scene1": "node scripts/test-render-first-scene.mjs",
+    "test": "node --test dist-tests/tests/*.test.js",
+    "build:tests": "tsc -p tsconfig.test.json",
+    "check": "npm run build && npm run build:tests && npm test && npm run dry-run"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.3"
+  }
+}

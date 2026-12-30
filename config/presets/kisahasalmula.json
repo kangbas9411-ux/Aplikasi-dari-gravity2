@@ -1,0 +1,47 @@
+{
+  "preset_id": "kisahasalmula-v1",
+  "display_name": "Gaya Narasi Animasi Pendek (Referensi @kisahasalmula)",
+  "language": "id",
+  "narrative_arc": [
+    "hook",
+    "setup",
+    "escalation",
+    "skepticism",
+    "action",
+    "payoff"
+  ],
+  "visual_style_anchor": "stylized 3D animated short film look, expressive semi-realistic proportions, soft global illumination, warm golden-hour rim lighting, crisp micro-textures, shallow depth of field, clean vertical 9:16 composition, subtitle-safe lower third, no on-screen watermarks or random text",
+  "negative_prompt_anchor": "blurry, deformed hands, extra limbs, inconsistent face, flickering clothes, watermark, logo, subtitles baked in image, low contrast, muddy shadows, cropped head",
+  "character_defaults": {
+    "id": "protagonist",
+    "name": "Bima",
+    "appearance": "young Indonesian farmer in his mid-20s, warm tan skin, neatly tousled dark hair, determined expressive eyebrows, subtle freckles, rolled-up slate-blue linen shirt, earthy brown apron, worn khaki trousers, woven bamboo sun hat resting on his back",
+    "silhouette_tags": [
+      "slate-blue shirt",
+      "brown apron",
+      "woven bamboo hat on back"
+    ]
+  },
+  "supporting_character_defaults": {
+    "id": "neighbor",
+    "name": "Pak Raka",
+    "appearance": "middle-aged Indonesian villager with thick mustache, amused skeptical grin, olive cotton vest over cream undershirt, batik waist sash, weathered straw cap",
+    "silhouette_tags": [
+      "olive vest",
+      "batik waist sash",
+      "straw cap"
+    ]
+  },
+  "setting_defaults": {
+    "id": "village_garden",
+    "location": "terraced Indonesian village hillside farm plot at golden morning light",
+    "architecture_and_props": "lush raised bamboo trellis beds, dark volcanic soil, clay watering pot, wooden garden bench, distant misty green hills and terracotta-roofed village huts",
+    "color_palette": "emerald green, warm terracotta, sunlit amber, soft sky blue, earthy umber",
+    "lighting": "consistent warm morning sunlight from camera-left, soft sky fill, golden rim highlights"
+  },
+  "pacing": {
+    "target_total_duration_sec": 36,
+    "min_scenes": 5,
+    "max_scenes": 7
+  }
+}

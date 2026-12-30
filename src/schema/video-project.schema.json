@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/video-project.schema.json",
+  "title": "VideoProject",
+  "description": "Skema validasi proyek video YouTube Shorts vertikal (9:16) bergaya narasi animasi pendek.",
+  "type": "object",
+  "required": ["title", "aspect_ratio", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "description": "Judul video YouTube Shorts."
+    },
+    "aspect_ratio": {
+      "const": "9:16",
+      "description": "Rasio aspek vertikal wajib 9:16."
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "default": "id"
+    },
+    "preset_id": {
+      "type": "string"
+    },
+    "consistency_anchors": {
+      "$ref": "#/$defs/ConsistencyAnchors"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/Scene"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "CameraMotion": {
+      "type": "string",
+      "enum": [
+        "static_breathing",
+        "push_in",
+        "dolly_out",
+        "pan_left",
+        "pan_right",
+        "tilt_up",
+        "tilt_down",
+        "orbit_left",
+        "orbit_right",
+        "handheld_subtle"
+      ]
+    },
+    "AssetSourceType": {
+      "type": "string",
+      "enum": [
+        "image_to_video",
+        "curated_3d",
+        "curated_2d",
+        "placeholder_mock"
+      ]
+    },
+    "ReviewStatus": {
+      "type": "string",
+      "enum": ["pending_review", "approved", "needs_revision"]
+    },
+    "CharacterAnchor": {
+      "type": "object",
+      "required": ["id", "name", "appearance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "appearance": { "type": "string", "minLength": 5 },
+        "silhouette_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "SettingAnchor": {
+      "type": "object",
+      "required": ["id", "location", "lighting", "color_palette"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 5 },
+        "architecture_and_props": { "type": "string" },
+        "color_palette": { "type": "string", "minLength": 3 },
+        "lighting": { "type": "string", "minLength": 5 }
+      }
+    },
+    "ConsistencyAnchors": {
+      "type": "object",
+      "required": ["style_anchor", "negative_prompt", "characters", "setting"],
+      "additionalProperties": false,
+      "properties": {
+        "style_anchor": { "type": "string", "minLength": 5 },
+        "negative_prompt": { "type": "string" },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CharacterAnchor" }
+        },
+        "setting": { "$ref": "#/$defs/SettingAnchor" }
+      }
+    },
+    "LicenseInfo": {
+      "type": "object",
+      "required": ["license_type", "attribution_required"],
+      "additionalProperties": false,
+      "properties": {
+        "license_type": { "type": "string", "minLength": 1 },
+        "source_name": { "type": "string" },
+        "attribution_required": { "type": "boolean" },
+        "attribution_text": { "type": "string" }
+      }
+    },
+    "AssetRef": {
+      "type": "object",
+      "required": ["asset_id", "source_type", "uri", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "type": "string", "minLength": 1 },
+        "source_type": { "$ref": "#/$defs/AssetSourceType" },
+        "uri": { "type": "string", "minLength": 1 },
+        "thumbnail_uri": { "type": "string" },
+        "provider": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["planned", "mocked", "ready", "needs_review"]
+        },
+        "license": { "$ref": "#/$defs/LicenseInfo" }
+      }
+    },
+    "Scene": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "narration",
+        "visual_prompt",
+        "camera_motion",
+        "duration_sec",
+        "subtitle_text",
+        "asset_ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "beat": { "type": "string" },
+        "narration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "visual_prompt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "negative_prompt": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "camera_motion": { "$ref": "#/$defs/CameraMotion" },
+        "duration_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        },
+        "subtitle_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "asset_ref": { "$ref": "#/$defs/AssetRef" },
+        "continuity_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "review_status": { "$ref": "#/$defs/ReviewStatus" },
+        "review_notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-tests/
+*.tsbuildinfo
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Generated outputs & temporary media
+output/*
+!output/.gitkeep
+tmp/
+*.tmp
+*.log
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.ogg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

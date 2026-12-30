@@ -1,0 +1,52 @@
+{
+  "aspectRatio": "9:16",
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "videoCodec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 20,
+    "preset": "medium",
+    "audioCodec": "aac",
+    "audioBitrate": "192k",
+    "audioSampleRate": 48000,
+    "targetLufs": -14,
+    "truePeakDb": -1.5,
+    "lra": 11,
+    "transition": {
+      "type": "fade",
+      "durationSec": 0.25
+    },
+    "burnSubtitles": true
+  },
+  "subtitle": {
+    "defaultFormat": "ass",
+    "maxCharsPerLine": 28,
+    "fontName": "Montserrat",
+    "fontSize": 64,
+    "primaryColor": "&H00FFFFFF",
+    "outlineColor": "&H00000000",
+    "marginV": 260
+  },
+  "tts": {
+    "defaultProvider": "mock",
+    "voiceId": "id-ID-storyteller-warm",
+    "speakingRate": 1.08,
+    "wordsPerSecondEstimate": 2.45,
+    "minSceneDurationSec": 2.5
+  },
+  "visual": {
+    "defaultProvider": "mock",
+    "defaultMode": "image_to_video"
+  },
+  "review": {
+    "requireManualApproval": true,
+    "checkpoints": [
+      "after_storyboard",
+      "after_tts_timing",
+      "after_visual_assets",
+      "before_final_render"
+    ]
+  }
+}

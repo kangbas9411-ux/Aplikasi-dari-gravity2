@@ -1,0 +1,68 @@
+{
+  "title": "Kenapa Pemuda Ini Memotong Buah Melon Mudanya Sendiri?",
+  "topic": "Seorang pemuda tani memotong puluhan buah melon muda yang sudah tumbuh, membuat tetangganya tertawa keheranan—padahal ia hanya menyisakan satu buah terbaik di tiap cabang agar panen jauh lebih besar dan manis.",
+  "language": "id",
+  "target_audience": "Penonton YouTube Shorts Indonesia yang menyukai kisah pendek penuh rasa ingin tahu dan fakta praktis",
+  "character_override": {
+    "name": "Bima"
+  },
+  "setting_override": {
+    "location": "kebun melon bertingkat dengan para-para bambu di perbukitan desa Jawa saat pagi cerah"
+  },
+  "beats": [
+    {
+      "beat": "hook",
+      "narration": "Pemuda ini dengan tenang menggunting puluhan melon mudanya sendiri, padahal sudah hampir sebesar kepalan tangan.",
+      "action_description": "Bima kneels beside a bamboo melon trellis, carefully snipping small green melons with shiny pruning shears while several snipped melons sit in a woven basket.",
+      "camera_motion": "push_in",
+      "duration_sec": 5.5,
+      "shot_type": "close_up",
+      "emotion": "focused calm"
+    },
+    {
+      "beat": "skepticism",
+      "narration": "Melihat itu, Pak Raka langsung menepuk jidat dan bilang usahanya selama dua bulan bakal sia-sia.",
+      "action_description": "Pak Raka stands across the raised garden bed slapping his forehead in disbelief, pointing at the basket of trimmed baby melons while Bima smiles gently.",
+      "camera_motion": "pan_right",
+      "duration_sec": 5.5,
+      "shot_type": "medium_two_shot",
+      "emotion": "skeptical disbelief"
+    },
+    {
+      "beat": "setup",
+      "narration": "Tetapi Bima tahu satu rahasia penting: tanaman melon tidak sanggup menyuplai nutrisi ke semua buah sekaligus.",
+      "action_description": "Cross-angle visual showing glowing golden sap pathways inside a single melon vine dividing weakly toward four small green fruits.",
+      "camera_motion": "tilt_up",
+      "duration_sec": 6.0,
+      "shot_type": "macro_insert",
+      "emotion": "educational wonder"
+    },
+    {
+      "beat": "action",
+      "narration": "Dengan menyisakan hanya satu buah terbaik di setiap batang utama, seluruh energi akar terfokus ke satu tempat.",
+      "action_description": "Bima gently cradles one healthy round melon on the main vine, wiping a dewdrop off its netted skin as warm sunlight illuminates the leaf canopy.",
+      "camera_motion": "orbit_left",
+      "duration_sec": 6.0,
+      "shot_type": "medium_close_up",
+      "emotion": "gentle determination"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Tiga minggu kemudian, ukuran buah yang tersisa melonjak dua kali lipat dengan jaring kulit yang tebal dan rapat.",
+      "action_description": "Quick visual progression look at the exact same melon hanging in its rope sling, now huge, plump, and deeply netted against lush emerald leaves.",
+      "camera_motion": "dolly_out",
+      "duration_sec": 6.0,
+      "shot_type": "hero_shot",
+      "emotion": "quiet triumph"
+    },
+    {
+      "beat": "payoff",
+      "narration": "Saat dibelah, dagingnya oranye pekat dan super manis—membuat Pak Raka terdiam lalu buru-buru minta diajarkan.",
+      "action_description": "Bima slices the giant ripe melon open on the wooden garden bench revealing juicy deep-orange flesh; Pak Raka tastes a slice with wide amazed eyes while holding a tiny notebook.",
+      "camera_motion": "static_breathing",
+      "duration_sec": 7.0,
+      "shot_type": "medium_close_up",
+      "emotion": "joyful surprise"
+    }
+  ]
+}
